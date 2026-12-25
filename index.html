@@ -621,17 +621,12 @@ b.onclick=e=>apri(e.detail&&matchMedia('(hover:hover)').matches?true:!t.classLis
 t.addEventListener('focusout',e=>{if(!t.contains(e.relatedTarget)&&!t.matches(':hover'))apri(false)});document.addEventListener('click',e=>{if(!t.contains(e.target))apri(false)});
 addEventListener('keydown',e=>{if(e.key=='Escape'&&t.classList.contains('giu')){apri(false);b.focus()}})}
 // icona dell'app installata sul computer
-const feste='feste' in document.documentElement.dataset,icona=()=>{const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');
+const icona=()=>{const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');
   x.beginPath();x.roundRect(40,40,432,432,98);x.clip();
   const g=x.createRadialGradient(200,150,60,200,150,430);g.addColorStop(0,'#ff9145');g.addColorStop(.5,'#fd8c40');g.addColorStop(1,'#ec7029');x.fillStyle=g;x.fillRect(0,0,512,512);
-  x.save();x.translate(256,256);x.rotate(-.42);x.strokeStyle='#1b130e';x.lineWidth=25;x.beginPath();x.moveTo(-400,0);x.lineTo(400,0);x.moveTo(0,-400);x.lineTo(0,400);x.stroke();
-  for(const s of[-1,1]){x.beginPath();x.arc(s*416,0,281,0,7);x.stroke()}x.restore();
-  if(feste){const P=(d,f)=>{x.fillStyle=f;x.fill(new Path2D(d))};x.translate(256,256);x.rotate(-.12);
-    P('M-300-300H300V-70H-300Z','#d81f2a');
-    x.fillStyle='#fff';x.beginPath();x.roundRect(-300,-128,600,84,42);x.fill();for(let i=-6;i<7;i++){x.beginPath();x.arc(i*44,-86+(i%2?6:-6),44,0,7);x.fill()}
-    P('M-60-215C60-185 122-120 116 62L196 62C262-60 236-190 130-260Z','#a81019');P('M-20-235C96-200 146-120 134 62L196 62C262-60 236-190 130-260Z','#d81f2a');x.fillStyle='#fff';x.beginPath();x.arc(156,74,54,0,7);x.fill()}
+  x.translate(256,256);x.rotate(-.42);x.strokeStyle='#1b130e';x.lineWidth=25;x.beginPath();x.moveTo(-400,0);x.lineTo(400,0);x.moveTo(0,-400);x.lineTo(0,400);x.stroke();
+  for(const s of[-1,1]){x.beginPath();x.arc(s*416,0,281,0,7);x.stroke()}
   return c.toDataURL('image/png')};
-{const l=document.querySelector('link[rel=icon]');if(feste&&l)l.href=icona()}// favicon del sito per il telefono
 self.claude?.use?.('desktop').then(d=>d?.app?.dock.setIcon(icona())).catch(console.error);
 }
 </script><script>
