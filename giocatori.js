@@ -113,7 +113,7 @@ const record=async e=>{const d=await load('record.json'),R=d.record,dt=g=>`<a hr
 
 // ---- pronostici: PN = {"2026-12-23-lal-bos":"lal"}
 const esiti=async()=>{const D=await partite(),I=Object.fromEntries(D.map(p=>[p.slice(0,3).join('-'),p]));return Object.entries(PN).map(([k,v])=>{const p=I[k],q=/^(.{10})-([a-z]+)-([a-z]+)$/.exec(k);return {k,v,d:q[1],o:q[2],c:q[3],p,nas:p&&cop(...p),ok:p&&v==(p[3]>p[4]?p[1]:p[2])}}).sort((a,b)=>b.k.localeCompare(a.k))};
-const conta=async()=>{const L=await esiti(),F=L.filter(x=>x.p&&!x.nas);return {fatte:F.length,giuste:F.filter(x=>x.ok).length,attesa:L.length-F.length,L,F}};
+const conta=async()=>{const L=await esiti(),P=await partite(),F=L.filter(x=>x.p&&!x.nas);return {fatte:F.length,giuste:F.filter(x=>x.ok).length,attesa:L.length-F.length,L,F,P}};
 const pronostici=async(e,fatto)=>{const c=await conta(),pc=F=>F.length?Math.round(100*F.filter(x=>x.ok).length/F.length)+'%':'-';let fila=0;for(const x of c.F){if(!x.ok)break;fila++}
   // notte per notte: partite giocate, pronostici messi, presi
   const inizio=c.L.length?c.L.at(-1).d:'',notti={};(await partite()).forEach(p=>{if(inizio&&p[0]>=inizio)(notti[p[0]]??={n:0,F:[],nas:0}).n++});
