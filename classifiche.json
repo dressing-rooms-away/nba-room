@@ -10,8 +10,8 @@
 {"pos":10,"nome":"Indiana Pacers","record":"13-17","dist":"9,5","sett":"2-1","ult10":"7-3","serie":"V1","var":null},
 {"pos":11,"nome":"Toronto Raptors","record":"12-18","dist":"10,5","sett":"1-2","ult10":"4-6","serie":"P2","var":null},
 {"pos":12,"nome":"Charlotte Hornets","record":"11-18","dist":"11","sett":"2-1","ult10":"6-4","serie":"V2","var":null},
-{"pos":13,"nome":"Brooklyn Nets","record":"11-19","dist":"11,5","sett":"2-1","ult10":"6-4","serie":"P1","var":null},
-{"pos":14,"nome":"Washington Wizards","record":"11-20","dist":"12","sett":"1-2","ult10":"4-6","serie":"P1","var":null},
+{"pos":13,"nome":"Washington Wizards","record":"12-20","dist":"11,5","sett":"1-2","ult10":"5-5","serie":"V1","var":null},
+{"pos":14,"nome":"Brooklyn Nets","record":"11-19","dist":"11,5","sett":"2-1","ult10":"6-4","serie":"P1","var":null},
 {"pos":15,"nome":"Milwaukee Bucks","record":"5-27","dist":"18,5","sett":"0-3","ult10":"1-9","serie":"P9","var":null}],"Ovest":[{"pos":1,"nome":"San Antonio Spurs","record":"27-6","dist":"-","sett":"4-0","ult10":"9-1","serie":"V4","var":null},
 {"pos":2,"nome":"Los Angeles Lakers","record":"23-8","dist":"3","sett":"2-2","ult10":"7-3","serie":"P2","var":null},
 {"pos":3,"nome":"Houston Rockets","record":"22-8","dist":"3,5","sett":"1-1","ult10":"7-3","serie":"V1","var":null},
@@ -19,7 +19,7 @@
 {"pos":5,"nome":"Memphis Grizzlies","record":"21-11","dist":"5,5","sett":"2-1","ult10":"6-4","serie":"V2","var":null},
 {"pos":6,"nome":"Dallas Mavericks","record":"18-11","dist":"7","sett":"3-0","ult10":"6-4","serie":"V3","var":null},
 {"pos":7,"nome":"Denver Nuggets","record":"17-12","dist":"8","sett":"3-1","ult10":"6-4","serie":"V3","var":null},
-{"pos":8,"nome":"Portland Trail Blazers","record":"17-13","dist":"8,5","sett":"1-2","ult10":"3-7","serie":"P2","var":null},
+{"pos":8,"nome":"Portland Trail Blazers","record":"17-14","dist":"9","sett":"1-2","ult10":"3-7","serie":"P3","var":null},
 {"pos":9,"nome":"Oklahoma City Thunder","record":"17-14","dist":"9","sett":"3-1","ult10":"6-4","serie":"V2","var":null},
 {"pos":10,"nome":"Phoenix Suns","record":"15-15","dist":"10,5","sett":"2-1","ult10":"6-4","serie":"P1","var":null},
 {"pos":11,"nome":"Golden State Warriors","record":"15-16","dist":"11","sett":"1-3","ult10":"4-6","serie":"P3","var":null},
@@ -34,4 +34,4 @@
 {"nome":"Victor Wembanyama","sigla":"SA","pt":41,"rb":13,"as":0,"vince":true,"ris":"93-91","contro":"New York Knicks","data":"2026-12-25","link":"https://www.nba.com/game/sas-vs-nyk-0022600010"},
 {"nome":"Nikola Jokic","sigla":"DEN","pt":22,"rb":14,"as":14,"vince":true,"ris":"116-108","contro":"Golden State Warriors","data":"2026-12-25","link":"https://www.nba.com/game/den-vs-gsw-0022600014"},
 {"nome":"Jayson Tatum","sigla":"BOS","pt":30,"rb":4,"as":9,"vince":true,"ris":"131-85","contro":"Miami Heat","data":"2026-12-25","link":"https://www.nba.com/game/mia-vs-bos-0022600011"},
-{"nome":"Jared McCain","sigla":"OKC","pt":31,"rb":5,"as":1,"vince":true,"ris":"114-107","contro":"Minnesota Timberwolves","data":"2026-12-25","link":"https://www.nba.com/game/okc-vs-min-0022600013"}],"notte":"2026-12-25","aggiornato":"2026-12-26T19:26+01:00"}
+{"nome":"Jared McCain","sigla":"OKC","pt":31,"rb":5,"as":1,"vince":true,"ris":"114-107","contro":"Minnesota Timberwolves","data":"2026-12-25","link":"https://www.nba.com/game/okc-vs-min-0022600013"}],"notte":"2026-12-25","aggiornato":"2026-12-26T23:26+01:00"}
