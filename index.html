@@ -162,10 +162,10 @@ a.res{text-decoration:none;color:inherit}a.res.v{color:var(--bg)}a.res:hover{out
 <main>
 <section id="risultati"><div class="in"><div class="top"><h2>Risultati</h2><p id="r-info"></p></div><div class="row" id="notti"></div><div class="hl" id="hl" hidden></div><div class="games" id="games"></div><div class="act arcl"><a href="#partite">Tutte le partite della stagione</a></div></div></section>
 <section id="programma"><div class="in"><div class="top"><div><h2>Calendario</h2><p id="p-info" class="sotto"></p></div><p>Orari italiani</p></div><div id="prog"></div></div></section>
-<section id="chivince"><div class="in"><div><h2>Pronostici NBA</h2><p id="inv">Scegli chi vince le prossime partite.</p></div><div class="act"><a href="#pronostici">Fai i tuoi pronostici</a></div></div></section>
+<section id="chivince"><div class="in"><div><h2>Pronostici NBA</h2><p>Chi vince? Dillo prima tu.</p></div><div class="act"><a href="#pronostici">Fai i tuoi pronostici</a></div></div></section>
 <section id="preferiti" hidden><div class="in"><div class="top"><h2>I miei preferiti</h2><p><a href="#profilo">Modifica</a></p></div><div class="pfs" id="pfs"></div></div></section>
-<section id="classifiche"><div class="in"><div class="top"><h2>Classifiche</h2><p id="c-info"></p></div><div class="two" id="conf"></div><div class="act arcl"><a href="#classifica">In casa, in trasferta e probabilità playoff</a></div></div></section>
-<section id="quiz"><div class="in"><div><h2>NBA Trivia</h2><p id="invt">Dieci domande al giorno in quattro livelli, da Rookie a Superstar.</p></div><div class="act"><a href="#trivia" id="invb">Gioca il quiz di oggi</a><a href="#giochi">Tutti i giochi</a></div></div></section>
+<section id="classifiche"><div class="in"><div class="top"><h2>Classifiche</h2><p id="c-info"></p></div><div class="two" id="conf"></div><div class="act arcl"><a href="#classifica">Probabilità dei playoff</a></div></div></section>
+<section id="quiz"><div class="in"><div><h2>NBA Trivia</h2><p>Testa la tua conoscenza NBA.</p></div><div class="act"><a href="#trivia" id="invb">Gioca il quiz di oggi</a><a href="#giochi">Tutti i giochi</a></div></div></section>
 <section id="forma"><div class="in"><div class="top"><h2>Best Performer</h2><p id="f-info"></p></div><div class="two"><div><h3>Best Performer della notte</h3><p class="mute" id="f-notte"></p><ul class="form" id="best"></ul></div><div><h3>Best Performer della settimana</h3><p class="mute" id="f-sett"></p><ul class="form" id="hot"></ul></div></div></div></section>
 <section id="terzo" hidden><div class="in"><div class="top"><div><h2>Last NBA Week Recap</h2><p id="t-info" class="sotto"></p></div><p>Nuova edizione ogni lunedì</p></div><div class="tt" id="tt"></div></div></section>
 <section id="notizie"><div class="in"><div class="top"><h2>News</h2><p id="n-info"></p></div><div class="row" id="filtri"></div><div id="news"></div></div></section>
@@ -183,7 +183,7 @@ a.res{text-decoration:none;color:inherit}a.res.v{color:var(--bg)}a.res:hover{out
 <p>L'archivio della stagione, da filtrare per squadra e per mese. Si apre dal bottone "Tutte le partite della stagione", sotto i Risultati e nelle pagine delle squadre. Sotto la data di ogni notte ci sono i video di NBA Highlights.</p>
 <ul><li><b>Pagina della partita:</b> tabellino, grafici, link per guardarla, confronto tra le squadre e le altre sfide della stagione. Nelle partite più vecchie non c'è il riassunto.</li></ul>
 <h2>Calendario</h2>
-<p>Le partite da oggi fino a sette giorni, un giorno alla volta. I riquadri arancioni sono le partite da non perdere del giorno.</p>
+<p>Le partite da oggi fino a sette giorni, un giorno alla volta. I riquadri arancioni, "Match of the day", sono le partite da non perdere del giorno.</p>
 <ul><li><b>Scheda:</b> confronta le due squadre prima della partita: ultime cinque gare, giocatori migliori, assenti e in dubbio, medie, precedenti e probabilità di vittoria secondo ESPN. Clicca una delle ultime cinque o un precedente per aprire quella partita.</li><li><b>Guarda:</b> apre la pagina della partita su nba.com.</li></ul>
 <h2>Classifiche</h2>
 <p>Eastern e Western Conference, con vittorie e sconfitte, distanza dalla prima, ultimi 7 giorni, ultime 10 partite e serie in corso. "Var." dice quante posizioni la squadra ha guadagnato o perso rispetto alla settimana prima.</p>
@@ -337,7 +337,7 @@ const setOpen=(b,o)=>{b.setAttribute('aria-expanded',o);b.textContent=o?'Chiudi'
 const VID=(d,V)=>{const l=([i],t,s)=>/^[\w-]{11}$/.test(i)?`<a href="https://www.youtube.com/watch?v=${i}" target="_blank" rel="noopener"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 0l11 6-11 6z"/></svg><span>${t}${s?` <small>${s}</small>`:''}</span></a>`:'',r=V.recap?.[d],t=V.top?.[d];return {r:r?l(r,'Nightly Recap',r[1]>1?r[1]+' minuti':''):'',t:t?l(t,t[1]?`Top ${t[1]} della notte`:'Le giocate della notte'):''}};
 const fascia=async d=>{const V=await load('video.json').catch(()=>({})),{r,t}=VID(d,V),R=new Date().toLocaleString('sv',{timeZone:'Europe/Rome'}),g=new Date(+noon(d)+864e5).toISOString().slice(0,10),presto=R.slice(0,10)<g||R.slice(0,10)==g&&+R.slice(11,13)<18;
   if($('hl').dataset.d!=d)return;$('hl').hidden=!(r||t||presto);
-  $('hl').innerHTML=`<div><h3>NBA Highlights</h3><p>${r||!presto?'Il meglio della notte in video, su YouTube.':R.slice(0,10)<g?'I video arrivano domani mattina, di solito tra le 7 e le 10.':`Il Nightly Recap${t?'':' e la Top 10'} non ${t?'è ancora uscito: arriva':'sono ancora usciti: arrivano'} di solito tra le 7 e le 10.`}</p></div>${r||t?`<div class="act">${r}${t}</div>`:''}`};
+  $('hl').innerHTML=`<div><h3>NBA Highlights</h3><p>${r||!presto?'Il meglio della notte in video, su YouTube.':R.slice(0,10)<g?'I video saranno pubblicati domani mattina, di solito tra le 7 e le 10.':`Il Nightly Recap${t?'':' e la Top 10'} non ${t?'è ancora uscito: sarà pubblicato':'sono ancora usciti: saranno pubblicati'} di solito tra le 7 e le 10.`}</p></div>${r||t?`<div class="act">${r}${t}</div>`:''}`};
 const P1=get('risultati.json').then(d=>{
   const N=d.notti;if(!N.length)throw 'vuoto';
   N.forEach(n=>{n.partite.forEach(g=>{if(g.link)LK[n.data+g.squadre.map(t=>t.nome).join(' @ ')]=g.link+'?watchFullGame'})});
@@ -356,8 +356,6 @@ const P1=get('risultati.json').then(d=>{
 // si sceglie una giornata alla volta: la prossima si apre quando sono cominciate tutte le partite di quella in corso
 const giornata=d=>{const L=d.partite.concat(d.dopo||[]).flatMap(g=>{const [a,c]=g.partita.split(' @ ').map(n=>SQ[n]);return g.giorno&&g.inizio&&!g.sospesa&&a&&c&&new Date(g.inizio)>Date.now()?[{g,a,c,k:`${g.giorno}-${a}-${c}`}]:[]}),m=L.map(x=>x.g.giorno).sort()[0];return L.filter(x=>x.g.giorno==m)};
 const daFare=d=>giornata(d).filter(x=>!PN[x.k]);
-const invito=()=>P2.then(d=>{if(!d)return;const T=giornata(d),n=daFare(d).length,q=T.length&&giorno(new Date(Math.min(...T.map(x=>new Date(x.g.inizio))))),t=n?`${n==1?"C'è una partita":'Ci sono '+n+' partite'} da pronosticare, dalle ${ora(new Date(Math.min(...T.map(x=>new Date(x.g.inizio)))))} di ${q}.`:T.length?'Hai già scelto per tutte le partite della giornata.':'Le prossime partite da pronosticare arrivano con il nuovo programma.';$('inv').textContent=t;
-  if(Object.keys(PN).length)return extra().then(x=>x.conta()).then(c=>{if(c.fatte)$('inv').innerHTML=`Finora ne hai presi <b>${c.giuste} su ${c.fatte}</b>, il ${Math.round(100*c.giuste/c.fatte)}%. `+esc(t)})}).catch(console.error);
 
 // esito dei pronostici (Camero, 25/12/2026): alla prima apertura dopo la fine delle partite, una volta sola per giornata e solo a chi aveva scelto
 const esito=()=>{if(!Object.keys(PN).length||$('esito').open)return;return Promise.all([extra().then(x=>x.conta()),P2]).then(([c,pr])=>{
@@ -396,12 +394,12 @@ const P2=get('programma.json').then(d=>{
     load('prepartita.json').then(d=>{const x=d.partite[t.dataset.p];if(!x)throw 'manca';e.innerHTML=scheda(x)}).catch(x=>{console.error(x);e.innerHTML='<p class="mute">La scheda di questa partita non è disponibile.</p>'})};
   const mostra=i=>{kk=i;const k=K[i],v=by[k];$('giorni').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g==i));
     $('lista').innerHTML=`<h3 class="day">${esc(maiu(k))}</h3><ul class="list">${v.map(g=>{const t=g.partita.split(' @ ');return `<li><time class="h">${h(g)}</time><span>${sq(t[0])} <small>${esc(g.record[0])}</small> @ ${sq(t[1])} <small>${esc(g.record[1])}</small>${g.note||g.sospesa||live(g)?`<br><small>${esc([g.sospesa?'Non si gioca':'',g.note].filter(Boolean).join(' · ')+live(g))}</small>`:''}</span><span class="act">${G(g,'watch')}${B(g)}</span></li>`}).join('')}</ul>`};
-  $('prog').innerHTML=(P.length?`<div class="picks">${P.map(g=>`<article class="pick"><p class="quando">${g.inizio?esc(maiu(giorno(new Date(g.inizio)))):'Orario da definire'}</p><time class="h">${h(g)}</time><h3>${esc(g.partita)}</h3><p>${esc(g.perche)}</p><div class="act">${G(g,'go')}${B(g,1)}</div></article>`).join('')}</div>`:'')+
+  $('prog').innerHTML=(P.length?`<div class="picks">${P.map(g=>`<article class="pick"><p class="quando">Match of the day - ${g.inizio?esc(maiu(giorno(new Date(g.inizio)))):'Orario da definire'}</p><time class="h">${h(g)}</time><h3>${esc(g.partita)}</h3><p>${esc(g.perche)}</p><div class="act">${G(g,'go')}${B(g,1)}</div></article>`).join('')}</div>`:'')+
   (K.length?`<div class="row" id="giorni">${K.map((k,i)=>`<button type="button" data-g="${i}">${esc(br(k))}</button>`).join('')}</div><div id="lista"></div>`
   :`<p>${d.prossima&&new Date(d.prossima)>now?'Nessuna partita in arrivo. Si torna in campo '+esc(giorno(new Date(d.prossima)))+' alle '+ora(new Date(d.prossima))+'.':'Il prossimo programma arriva alle 17:30.'}</p>`)+`<p class="mute">${agg(d)}</p>`;
   if(K.length){mostra(0);RIFAI.push(()=>mostra(kk))}
   return d;
-}).catch(e=>fail('prog',e));setTimeout(invito);setTimeout(esito);
+}).catch(e=>fail('prog',e));setTimeout(esito);
 
 const P3=get('classifiche.json').then(d=>{
   Object.entries(d.conf||{}).forEach(([k,L])=>L.forEach(t=>POS[t.nome]=`${t.pos}ª a ${k}`));
@@ -612,8 +610,8 @@ const profilo=()=>{const nz=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'')
 const SIGLE='G:Partite giocate,TIT:Partite da titolare,MIN:Minuti,PTS:Punti,SUB:Punti subiti,+/-:Differenza punti,REB:Rimbalzi,OREB:Rimbalzi in attacco,DREB:Rimbalzi in difesa,AST:Assist,STL:Recuperi,BLK:Stoppate,TO:Palle perse,PF:Falli,FG:Tiri dal campo,3P:Tiri da tre,FT:Tiri liberi,FG%:Percentuale dal campo,3P%:Percentuale da tre,FT%:Percentuale ai liberi,DD:Doppie doppie,TD:Triple doppie,V-P:Vittorie e sconfitte,V%:Percentuale di vittorie,Dist.:Partite di distacco,TS:Tempo supplementare'.split(',').map(x=>x.split(':'));
 // giocatori, archivio, record, confronto e pronostici: codice a parte, caricato solo quando serve
 // invito al quiz: cambia per chi ha gia' giocato
-const invitoTrivia=()=>{try{if(['','-1','-3','-4'].some(l=>Object.keys(JSON.parse(localStorage.getItem('trivia'+l)||'{}').serie||{}).length)){$('invt').textContent='Ogni mattina domande nuove, da Rookie a Superstar.';$('invb').textContent='Vai al quiz'}}catch{}};invitoTrivia();
-const GT={VID,verificaN,codice,crumb,stato,invitoTrivia,PR,PN,BZ,NK,salvaPN,daFare,giornata,invito,maiu:t=>t[0].toUpperCase()+t.slice(1),salvabile:()=>salvabile,SQ,NOME,NICK,RU,FASE,LK,$,esc,url,fmt,noon,giorno,corto,ora,agg,dopo,it1,mille,load,tondo,sq,pl,slug,gara,bars,dettagli,ordinabili,coperta,scopri,salva,guarda,games};
+const invitoTrivia=()=>{try{if(['','-1','-3','-4'].some(l=>Object.keys(JSON.parse(localStorage.getItem('trivia'+l)||'{}').serie||{}).length)){$('invb').textContent='Vai al quiz'}}catch{}};invitoTrivia();
+const GT={VID,verificaN,codice,crumb,stato,invitoTrivia,PR,PN,BZ,NK,salvaPN,daFare,giornata,maiu:t=>t[0].toUpperCase()+t.slice(1),salvabile:()=>salvabile,SQ,NOME,NICK,RU,FASE,LK,$,esc,url,fmt,noon,giorno,corto,ora,agg,dopo,it1,mille,load,tondo,sq,pl,slug,gara,bars,dettagli,ordinabili,coperta,scopri,salva,guarda,games};
 let _ex;const extra=()=>_ex??=new Promise((ok,no)=>{self.GT=GT;const s=document.createElement('script');s.src='giocatori.js';s.onload=()=>ok(GT.extra);s.onerror=()=>{_ex=null;s.remove();no('giocatori.js')};document.head.append(s)});
 const ALTRE=/^(statistiche-avanzate|infermeria|traguardi|compleanni|mercato|classifica|giocator[ei]|corsa|confronto|partit[ae]|pronostici|trivia|gioc(hi|o))(-|$)/;
 const vai=()=>{const h=location.hash.slice(1),accendi=x=>document.querySelectorAll(`#voci a[href="#${x}"]`).forEach(a=>[a,a.closest('.ten')?.firstElementChild].forEach(y=>y?.setAttribute('aria-current','true')));passo();document.querySelectorAll('#barra a[aria-current]').forEach(a=>a.removeAttribute('aria-current'));

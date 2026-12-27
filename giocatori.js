@@ -1,5 +1,5 @@
 // Pagine caricate solo quando servono: giocatori, corse, confronto, archivio delle partite, record e pronostici.
-{const {VID,verificaN,codice,stato,PR,PN,BZ,NK,salvaPN,daFare,invito,maiu,giornata,salvabile,SQ,NOME,NICK,RU,FASE,LK,$,esc,url,fmt,noon,giorno,corto,ora,agg,dopo,it1,mille,load,tondo,sq,pl,slug,gara,bars,dettagli,ordinabili,coperta,scopri,salva,guarda,games}=self.GT;
+{const {VID,verificaN,codice,stato,PR,PN,BZ,NK,salvaPN,daFare,maiu,giornata,salvabile,SQ,NOME,NICK,RU,FASE,LK,$,esc,url,fmt,noon,giorno,corto,ora,agg,dopo,it1,mille,load,tondo,sq,pl,slug,gara,bars,dettagli,ordinabili,coperta,scopri,salva,guarda,games}=self.GT;
 const nz=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),SIG=Object.values(SQ),siglaPag=s=>`<a class="sl" href="#squadra-${s}">${esc(NOME[s])}</a>`;
 // g = [id, nome, squadra, ruolo, numero, altezza, peso, nato il, dove, college, draft, anni da pro, stato, foto]
 const giocatori=()=>load('giocatori.json').then(d=>d.giocatori),stat=()=>load('statistiche.json'),partite=()=>load('partite.json').then(d=>d.partite);
@@ -142,8 +142,8 @@ const pronostici=async(e,fatto)=>{const c=await conta(),pc=F=>F.length?Math.roun
     $('pnt').textContent=!n?'Non devi scegliere tutte le partite: solo quelle che vuoi.':senza?(NK.nome?NK.nome+' è già di un altro giocatore: cambialo nel profilo':'Per inviare serve un nickname: si sceglie nel profilo')+', e le tue scelte restano qui.':mod?'Invii come '+NK.nome+'. Si apre una scheda di conferma, che puoi chiudere. Una volta inviati non si cambiano.':'Una volta confermati non si cambiano.'};barra();
   $('sce').onclick=v=>{const b=v.target.closest('[data-k]');if(b){const {k,v:w}=b.dataset;if(BZ[k]==w)delete BZ[k];else BZ[k]=w;salvaPN();b.parentNode.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',BZ[k]==y.dataset.v));return barra()}
     if(v.target.id!='pni')return;if(mod&&(!NK.nome||NK.preso||!v.target.href))return;const ok=new Set(D.filter(x=>new Date(x.g.inizio)>Date.now()).map(x=>x.k));let n=0;// le partite cominciate nel frattempo non valgono
-    Object.keys(BZ).forEach(k=>{if(ok.has(k)){PN[k]=BZ[k];n++}delete BZ[k]});salvaPN();invito();setTimeout(()=>pronostici(e,n).then(()=>scrollTo(0,0)))};// dopo: prima il browser apre il modulo
-  if($('pnc')){let sicuro=false;$('pnc').onclick=v=>{if(!sicuro){sicuro=true;v.target.textContent='Sicuro? Clicca ancora per cancellare';return}[PN,BZ].forEach(o=>Object.keys(o).forEach(k=>delete o[k]));salvaPN();invito();pronostici(e).then(()=>scrollTo(0,0))}}};
+    Object.keys(BZ).forEach(k=>{if(ok.has(k)){PN[k]=BZ[k];n++}delete BZ[k]});salvaPN();setTimeout(()=>pronostici(e,n).then(()=>scrollTo(0,0)))};// dopo: prima il browser apre il modulo
+  if($('pnc')){let sicuro=false;$('pnc').onclick=v=>{if(!sicuro){sicuro=true;v.target.textContent='Sicuro? Clicca ancora per cancellare';return}[PN,BZ].forEach(o=>Object.keys(o).forEach(k=>delete o[k]));salvaPN();pronostici(e).then(()=>scrollTo(0,0))}}};
 
 // ---- giochi e trivia stanno in giochi.js, caricato solo quando si aprono
 let _se;const conSezioni=()=>_se??=new Promise((ok,no)=>{Object.assign(self.GT,{pagina,foto,giocatori,schede,naviga,nz,eta});const s=document.createElement('script');s.src='sezioni.js';s.onload=()=>ok(self.GT.sezioni);s.onerror=()=>{_se=null;s.remove();no('sezioni.js')};document.head.append(s)});
