@@ -186,7 +186,7 @@ a.res{text-decoration:none;color:inherit}a.res.v{color:var(--bg)}a.res:hover{out
 <p>Le partite da oggi fino a sette giorni, un giorno alla volta. I riquadri arancioni, "Match of the day", sono le partite da non perdere del giorno.</p>
 <ul><li><b>Scheda:</b> confronta le due squadre prima della partita: ultime cinque gare, giocatori migliori, assenti e in dubbio, medie, precedenti e probabilità di vittoria secondo ESPN. Clicca una delle ultime cinque o un precedente per aprire quella partita.</li><li><b>Guarda:</b> apre la pagina della partita su nba.com.</li></ul>
 <h2>Classifiche</h2>
-<p>Eastern e Western Conference, con vittorie e sconfitte, distanza dalla prima, ultimi 7 giorni, ultime 10 partite e serie in corso. "Var." dice quante posizioni la squadra ha guadagnato o perso rispetto alla settimana prima.</p>
+<p>Eastern e Western Conference, con vittorie e sconfitte, distanza dalla prima, percentuale di vittorie (V%), ultime 10 partite e serie in corso. "Var." dice quante posizioni la squadra ha guadagnato o perso rispetto alla settimana prima.</p>
 <ul><li><b>Classifica completa:</b> dal bottone sotto le tabelle. Aggiunge il record in casa, in trasferta e contro la propria Conference, le vittorie previste e la probabilità di andare ai playoff. Sono stime nostre.</li></ul>
 <h2>Statistiche</h2>
 <p>Tutti i giocatori e tutte le squadre della stagione regolare.</p>
@@ -307,7 +307,7 @@ const bars=(L,a,h)=>`<div class="cmp"><p><b class="a">${esc(a)}</b><span></span>
 const valore=(c,h)=>{const t=c.textContent.trim();if(h=='Dist.'&&t=='-')return 0;if(!t||t=='-')return null;if(t=='='||h=='Exp.'&&t=='R')return 0;
   let m=t.match(/^([▲▼VP])(\d+)$/);if(m)return (m[1]=='▲'||m[1]=='V'?1:-1)*m[2];
   const n=x=>+x.replace(/\./g,'').replace(',','.');
-  if(m=t.match(/^(\d[\d.,]*)-(\d[\d.,]*)$/)){const a=n(m[1]),b=n(m[2]);return /^(V-P|7 giorni|Ultime 10)$/.test(h)?(a+b?a/(a+b)+a/1e4:null):a+b/1e5}
+  if(m=t.match(/^(\d[\d.,]*)-(\d[\d.,]*)$/)){const a=n(m[1]),b=n(m[2]);return /^(V-P|Ultime 10)$/.test(h)?(a+b?a/(a+b)+a/1e4:null):a+b/1e5}
   return /^[+-]?\d[\d.,]*( m| kg)?$/.test(t)?n(t.replace(/ .*/,'')):t};
 const ordina=(T,i,v)=>{const B=T.tBodies[0],R=[...B.rows];R.forEach((r,k)=>r.dataset.o??=k);const h=T.tHead.rows[0].cells;
   [...h].forEach((x,k)=>k==i&&v?x.setAttribute('aria-sort',v>0?'ascending':'descending'):x.removeAttribute('aria-sort'));T.classList.toggle('ord',!!v);
@@ -405,9 +405,10 @@ const P3=get('classifiche.json').then(d=>{
   Object.entries(d.conf||{}).forEach(([k,L])=>L.forEach(t=>POS[t.nome]=`${t.pos}ª a ${k}`));
   $('c-info').textContent=agg(d);
   const S=Object.entries(d.serie||{}),v=d.confronto;
+  const vinte=r=>{const [v,p]=r.split('-').map(Number);return v+p?(100*v/(v+p)).toFixed(1).replace('.',','):'-'};// chiesta da Camero il 28/12/2026 al posto degli ultimi 7 giorni
   const mv=n=>n==null?'':n>0?`<span class="up">▲${n}</span>`:n<0?`<span class="down">▼${-n}</span>`:'=';
   $('conf').innerHTML=S.length?`<div><h3>Serie playoff</h3><ul class="form">${S.map(([a,b])=>`<li><span class="big">${esc(a)}</span><p>${esc(b)}</p></li>`).join('')}</ul></div>`:
-  Object.entries(d.conf).map(([k,r])=>`<div><h3>${{Est:'Eastern Conference',Ovest:'Western Conference'}[k]||esc(k)}</h3><div class="scroll"><table><thead><tr><th>#</th><th>Squadra</th><th>V-P</th><th>Dist.</th><th>7 giorni</th><th class="x">Ultime 10</th><th>Serie</th>${v?`<th title="Rispetto al ${esc(corto(noon(v)))}">Var.</th>`:''}</tr></thead><tbody>${r.map(t=>`<tr class="${t.pos==6||t.pos==10?'cut':''}"><td>${t.pos}</td><td>${SQ[t.nome]?tondo(SQ[t.nome]):''}${sq(t.nome)}</td><td>${esc(t.record)}</td><td>${esc(t.dist)}</td><td>${esc(t.sett)}</td><td class="x">${esc(t.ult10)}</td><td>${esc(t.serie)}</td>${v?`<td>${mv(t.var)}</td>`:''}</tr>`).join('')}</tbody></table></div></div>`).join('');
+  Object.entries(d.conf).map(([k,r])=>`<div><h3>${{Est:'Eastern Conference',Ovest:'Western Conference'}[k]||esc(k)}</h3><div class="scroll"><table><thead><tr><th>#</th><th>Squadra</th><th>V-P</th><th>Dist.</th><th title="Percentuale di vittorie">V%</th><th class="x">Ultime 10</th><th>Serie</th>${v?`<th title="Rispetto al ${esc(corto(noon(v)))}">Var.</th>`:''}</tr></thead><tbody>${r.map(t=>`<tr class="${t.pos==6||t.pos==10?'cut':''}"><td>${t.pos}</td><td>${SQ[t.nome]?tondo(SQ[t.nome]):''}${sq(t.nome)}</td><td>${esc(t.record)}</td><td>${esc(t.dist)}</td><td>${vinte(t.record)}</td><td class="x">${esc(t.ult10)}</td><td>${esc(t.serie)}</td>${v?`<td>${mv(t.var)}</td>`:''}</tr>`).join('')}</tbody></table></div></div>`).join('');
   ordinabili($('conf'));RIFAI.push(()=>$('conf').querySelectorAll('.sl').forEach(a=>a.classList.toggle('pr',PR.sq.includes(a.hash.slice(9)))));
   {const a=noon(d.dal),b=noon(d.al),g=(p,x,m)=>{const n=x.getUTCDate();return p+(n==8||n==11?"l'":' ')+(n==1?'1°':n)+(m?' '+fmt(x,{month:'long'}):'')};$('f-sett').textContent=g('Medie dal',a,a.getUTCMonth()!=b.getUTCMonth())+' '+g('al',b,1);$('f-info').textContent=agg(d);
     const n=d.notte&&noon(d.notte),k=n&&new Date(+n+864e5);il=x=>{const q=x.getUTCDate();return q==8||q==11?"l'"+q:'il '+(q==1?'1°':q)};if(n)$('f-notte').textContent=`Partite della notte tra ${il(n)}${n.getUTCMonth()!=k.getUTCMonth()?' '+fmt(n,{month:'long'}):''} e ${il(k)} ${fmt(k,{month:'long'})}`}
